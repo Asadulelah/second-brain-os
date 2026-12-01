@@ -34,7 +34,7 @@ In any Claude Code session:
 /plugin install second-brain-os@second-brain-os
 ```
 
-This gives you the `/onboard`, `/brain-doctor`, and `/brain-*` maintenance skills, plus the hook scripts in `plugin/hooks/`.
+This gives you the `/onboard`, `/brain-doctor`, the `/brain-*` maintenance skills and the hands skills (`/brain-transcript`, `/brain-browse`, `/brain-leads`), plus the hook scripts in `plugin/hooks/`.
 
 ### 3. Get the template vault
 
@@ -72,6 +72,10 @@ Run `/brain-doctor` first — it reads `manifest.json`, checks your actual stack
 | **superpowers** — `/plugin install superpowers@claude-plugins-official` | Planning, debugging, code-review, multi-session workflow skills. | The brain's core filing/memory loop is unaffected. |
 
 > Use the exact marketplace handles in `manifest.json` → `dependencies.plugins.recommended` as the source of truth; `/brain-doctor` reports from there.
+
+### Tools (the hands)
+
+`/brain-transcript`, `/brain-browse` and `/brain-leads` ship with the plugin; the tools behind them are optional. Run `bash plugin/tools/setup.sh` to check and install them, then follow [HANDS.md](HANDS.md) for the two steps only you can do (connect your browser, make a free Apify account).
 
 ### MCP servers
 

@@ -52,8 +52,12 @@ second-brain-os/
 │   │   ├── onboard/         /onboard — the conversational setup wizard (the centerpiece)
 │   │   ├── brain-doctor/    /brain-doctor — self-check: what's installed, what's missing
 │   │   ├── brain-dream/     /brain-dream — the self-maintenance cycle (nightly/weekly/full)
+│   │   ├── brain-transcript/ /brain-transcript — pull a call from a Fathom share link and file it
+│   │   ├── brain-browse/    /brain-browse — drive your own logged-in browser
+│   │   ├── brain-leads/     /brain-leads — scrape, filter, verify, hand back a lead sheet
 │   │   └── brain-*/         9 more maintenance + research skills (lint, back-links,
 │   │                        dedup, tier-audit, source-fix, compile, graph, resolver, research)
+│   ├── tools/               Fathom grabber + setup.sh for the hands (optional)
 │   ├── hooks/               The memory engine: recall, entity recall, session pool (optional)
 │   └── settings.template.json
 ├── template-vault/          Your brain's starting structure — near-empty on purpose;
@@ -62,7 +66,7 @@ second-brain-os/
 │   ├── _system/             Identity, memory, and the 9 filing conventions
 │   └── me/ people/ ventures/ systems/ strategy/ knowledge/ journal/ summaries/
 ├── manifest.json            Editions + optional dependencies (what /brain-doctor reads)
-└── docs/                    Install · Getting Started · Architecture · FAQ · Lineage
+└── docs/                    Install · Getting Started · Architecture · Hands · FAQ · Lineage
 ```
 
 Works beautifully with [Obsidian](https://obsidian.md) (the graph view of your life is genuinely something), but doesn't require it — everything is plain Markdown in folders you own.
@@ -84,6 +88,16 @@ cd ~/my-brain && claude
 The assistant takes it from there: it names itself, interviews you, writes its own foundation files, and flips into normal operation. From then on, anything you share — a meeting, a document, a new person, a decision — gets filed automatically.
 
 Then run `/brain-doctor` to see which optional enhancements (automatic session history, the attention hooks, integrations) you might want. Details, including plugin installation, in the [Install guide](docs/INSTALL.md).
+
+## Hands (optional)
+
+A markdown brain can read, write and remember, but not look at the live web or pull a call. Three optional skills add that, all running locally with your own browser and accounts:
+
+- `/brain-transcript <fathom link>` pulls a call from a public Fathom share link (no login), debriefs it and files it with every commitment, owner and date.
+- `/brain-browse` drives your own logged-in Chrome or Brave through [browser-harness](https://github.com/browser-use/browser-harness). It reads and gathers; it never sends or posts without your go.
+- `/brain-leads` scrapes with Apify, filters to your ICP, finds emails and verifies every address before calling a list send-ready.
+
+`bash plugin/tools/setup.sh` checks and installs the tools; setup, including the two steps only you can do, is in [docs/HANDS.md](docs/HANDS.md).
 
 ## The maintenance cycle ("the dream cycle")
 

@@ -1,6 +1,6 @@
 ---
 name: brain-doctor
-description: Dependency self-check for the Second Brain. Reports which optional enhancements are present vs missing — plugins (claude-mem, superpowers), MCP servers (Notion, Google Drive, etc.), and the memory hooks (brain_recall, entity-recall, pool-loader, pool-extractor, pool-auto-update) — and gives the exact install command for each missing one. Frames everything as graceful degradation: the core brain runs on just Claude Code + this plugin; the doctor tells you what unlocks more. Pairs with /onboard (onboarding builds who you are; brain-doctor checks the machine underneath). Trigger phrases — "brain doctor", "check my stack", "what's missing", "self-check", "dependency check", "what do I need to install", "diagnose my brain", "/brain-doctor".
+description: Dependency self-check for the Second Brain. Reports which optional enhancements are present vs missing — plugins (claude-mem, superpowers), tools (python3, browser-harness, apify), MCP servers (Notion, Google Drive, etc.), and the memory hooks (brain_recall, entity-recall, pool-loader, pool-extractor, pool-auto-update) — and gives the exact install command for each missing one. Frames everything as graceful degradation: the core brain runs on just Claude Code + this plugin; the doctor tells you what unlocks more. Pairs with /onboard (onboarding builds who you are; brain-doctor checks the machine underneath). Trigger phrases — "brain doctor", "check my stack", "what's missing", "self-check", "dependency check", "what do I need to install", "diagnose my brain", "/brain-doctor".
 ---
 
 # /brain-doctor
@@ -21,7 +21,7 @@ Onboarding (`/onboard`) builds **who you are**. This skill checks the **machine 
 - Suggested by `/onboard` at the end of a fresh setup.
 - When a feature the user expects (auto session-history, a Notion sync, attentional context routing) doesn't seem to be happening — the doctor explains whether the dependency is even installed.
 
-## What it checks (three layers)
+## What it checks (four layers)
 
 ### Layer 1 — Plugins
 
@@ -32,7 +32,17 @@ Onboarding (`/onboard`) builds **who you are**. This skill checks the **machine 
 
 (Source the exact marketplace handles from `manifest.json` → `dependencies.plugins.recommended`; report what that file declares rather than hard-coding, so the doctor stays in sync with the manifest.)
 
-### Layer 2 — MCP servers
+### Layer 2 — Tools (the hands)
+
+| Tool | Check | Unlocks | How to add |
+|---|---|---|---|
+| `python3` | `python3 --version` | `/brain-transcript` (Fathom share-link transcripts) | Install Python 3. |
+| `browser-harness` | `command -v browser-harness` | `/brain-browse` (your own logged-in browser) | `bash plugin/tools/setup.sh`, then enable remote debugging per `docs/BROWSER.md`. |
+| `apify` CLI | `command -v apify`, and `~/.apify/auth.json` exists | `/brain-leads` (scrape + verified emails) | `npm install -g apify-cli`, then `apify login` per `docs/APIFY.md`. |
+
+Report from `manifest.json` → `dependencies.tools`.
+
+### Layer 3 — MCP servers
 
 | MCP | Unlocks | How to add |
 |---|---|---|
@@ -42,7 +52,7 @@ Onboarding (`/onboard`) builds **who you are**. This skill checks the **machine 
 
 The brain ingests anything pasted or described regardless of MCPs — these just let the assistant reach out and *fetch* sources directly instead of waiting for them to be pasted.
 
-### Layer 3 — Hooks (the attentional + memory engine)
+### Layer 4 — Hooks (the attentional + memory engine)
 
 These wire into the user-level `settings.json` (see `plugin/settings.template.json` + `docs/INSTALL.md`). They are what make the brain "self-collect" and route the right context at the right moment.
 
@@ -57,7 +67,7 @@ These wire into the user-level `settings.json` (see `plugin/settings.template.js
 ## Process
 
 1. **Read `manifest.json`** — get the declared recommended plugins, MCPs, and the hook block. This is the source of truth for *what should be there*; report against it so the doctor never drifts from the manifest.
-2. **Check plugins.** Inspect installed plugins (the user's plugin config / `/plugin` list). Mark each recommended plugin present/missing.
+2. **Check plugins and tools.** Inspect installed plugins (the user's plugin config / `/plugin` list), and run the tool checks above. Mark each present/missing.
 3. **Check MCP servers.** Inspect configured MCP servers / connectors. Mark each recommended one present/missing. (If MCP tools are visible in the session, that server is present.)
 4. **Check hooks.** Read the user-level `settings.json` `hooks` block and confirm each of the four hooks is wired to its event, and that the referenced hook script files exist in `plugin/hooks/`. Mark present/missing/misconfigured.
 5. **Report** — grouped by layer, present first (quick ✅ list), then missing with the exact command/step for each. Always lead with the reassurance that core works regardless.
@@ -75,6 +85,12 @@ Plugins
   ❌ superpowers       — MISSING
        Unlocks: planning, debugging, code-review, multi-session workflows
        Install: /plugin install superpowers@claude-plugins-official
+
+Tools (hands)
+  ✅ python3           — /brain-transcript ready
+  ❌ apify             — not installed
+       Unlocks: /brain-leads (scrape + verified emails)
+       Add: npm install -g apify-cli, then apify login
 
 MCP servers
   ✅ Notion            — connected

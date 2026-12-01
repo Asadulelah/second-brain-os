@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Second Brain OS — a personal AI assistant with a real memory, by Asadulelah.",
-    "version": "1.0.0"
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "second-brain-os",
       "source": "./plugin",
-      "description": "A personal AI assistant with a real memory. Conversational onboarding, dependency self-check, and a self-maintaining wiki of your life.",
-      "version": "1.0.0",
+      "description": "A personal AI assistant with a real memory. Conversational onboarding, dependency self-check, a self-maintaining wiki of your life, and optional hands (call transcripts, your own browser, lead lists).",
+      "version": "1.2.0",
       "author": {
         "name": "Asadulelah",
         "url": "https://github.com/Asadulelah"
