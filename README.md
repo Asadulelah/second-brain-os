@@ -6,7 +6,7 @@ A personal AI assistant with a real memory — built on [Claude Code](https://cl
 
 You talk to it like a person. It files everything worth keeping into a wiki of your life — the people you meet, the projects you run, the decisions you make — and then *uses* that wiki to actually help you: it recalls the right context at the right moment, follows up on your commitments, and maintains itself while you sleep.
 
-Built by [Asadulelah](https://github.com/Asadulelah). MIT licensed. Your data never leaves your machine.
+Built by [Asadulelah](https://asadulelah.com), who builds custom software and AI systems for businesses. MIT licensed. Your data never leaves your machine.
 
 ---
 
@@ -125,4 +125,4 @@ This is an evolved descendant of [Garry Tan's gbrain](docs/LINEAGE.md) conventio
 
 ---
 
-*Built on the Second Brain framework by [Asadulelah](https://github.com/Asadulelah).*
+*Built on the Second Brain framework by [Asadulelah](https://asadulelah.com).* More open source: [asadulelah.com/lab](https://asadulelah.com/lab).
